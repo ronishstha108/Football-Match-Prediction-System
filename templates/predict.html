@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Predict Match | La Liga Match Prediction System{% endblock %}
+
+{% block content %}
+<div class="predict-wrapper">
+    <div class="page-title-center">
+        <span class="sub-pill"><i class="fa-solid fa-brain"></i> AI MATCH SIMULATION</span>
+        <h1>Predict La Liga Match Outcome</h1>
+        <p>Choose the home and visiting clubs to forecast the outcome using our trained Logistic Regression model.</p>
+    </div>
+
+    <!-- Match Arena Setup Card -->
+    <div class="match-arena-card">
+        <div class="arena-header">
+            <span><i class="fa-solid fa-stadium"></i> SPANISH PRIMERA DIVISIÓN</span>
+            <span class="live-indicator"><span class="pulse-ring"></span> READY</span>
+        </div>
+
+        <form id="predictionForm" method="POST" action="/predict">
+            <!-- Dynamic Team Matchup Arena -->
+            <div class="matchup-arena">
+                <!-- Home Team Slot -->
+                <div class="team-slot home-slot">
+                    <div class="slot-badge-label">
+                        <i class="fa-solid fa-house"></i> HOME STADIUM
+                    </div>
+                    
+                    <div class="team-avatar-display" id="homeAvatar">
+                        <i class="fa-solid fa-shield-halved team-shield-icon home-tint"></i>
+                    </div>
+
+                    <div class="select-wrapper">
+                        <select name="home_team" id="homeTeam" class="styled-select" required>
+                            <option value="" disabled selected>Choose Home Team...</option>
+                            {% for team in teams %}
+                                <option value="{{ team }}" {% if selected_home == team %}selected{% endif %}>{{ team }}</option>
+                            {% endfor %}
+                        </select>
+                        <i class="fa-solid fa-chevron-down select-arrow"></i>
+                    </div>
+                    <span class="venue-hint">Has historical home turf advantage</span>
+                </div>
+
+                <!-- Animated VS Center -->
+                <div class="vs-center-orb">
+                    <div class="orb-ring"></div>
+                    <span class="vs-text">VS</span>
+                </div>
+
+                <!-- Away Team Slot -->
+                <div class="team-slot away-slot">
+                    <div class="slot-badge-label">
+                        <i class="fa-solid fa-plane-departure"></i> AWAY / VISITOR
+                    </div>
+
+                    <div class="team-avatar-display" id="awayAvatar">
+                        <i class="fa-solid fa-shield-halved team-shield-icon away-tint"></i>
+                    </div>
+
+                    <div class="select-wrapper">
+                        <select name="away_team" id="awayTeam" class="styled-select" required>
+                            <option value="" disabled selected>Choose Away Team...</option>
+                            {% for team in teams %}
+                                <option value="{{ team }}" {% if selected_away == team %}selected{% endif %}>{{ team }}</option>
+                            {% endfor %}
+                        </select>
+                        <i class="fa-solid fa-chevron-down select-arrow"></i>
+                    </div>
+                    <span class="venue-hint">Visiting club performance</span>
+                </div>
+            </div>
+
+            <!-- Identical Team Error Alert -->
+            <div id="errorBanner" class="alert-box error" style="display: none;">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>A club cannot play against itself. Please select two different teams!</span>
+            </div>
+
+            <div class="arena-footer">
+                <button type="submit" id="btnPredict" class="btn btn-emerald btn-glow btn-submit-match">
+                    <i class="fa-solid fa-calculator"></i> Calculate Match Odds
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Prediction Results Card -->
+    {% if prediction %}
+    <div class="results-display-card" id="resultsSection">
+        <div class="results-header">
+            <span class="result-badge"><i class="fa-solid fa-chart-column"></i> FORECAST OUTCOME</span>
+            <h2>{{ selected_home }} <span class="vs-dim">vs</span> {{ selected_away }}</h2>
+        </div>
+
+        <!-- Dominant Outcome Banner -->
+        <div class="winner-announcement {{ prediction.banner_class }}">
+            <div class="trophy-icon">
+                {% if prediction.outcome_label == 'Home Win' %}
+                    <i class="fa-solid fa-house-circle-check"></i>
+                {% elif prediction.outcome_label == 'Away Win' %}
+                    <i class="fa-solid fa-plane-circle-check"></i>
+                {% else %}
+                    <i class="fa-solid fa-handshake"></i>
+                {% endif %}
+            </div>
+            <div class="winner-text">
+                <span class="verdict-label">MOST PROBABLE OUTCOME</span>
+                <span class="verdict-team">{{ prediction.outcome_label }}</span>
+            </div>
+            <div class="confidence-pill">
+                <span>{{ prediction.highest_prob }}%</span>
+                <small>Confidence</small>
+            </div>
+        </div>
+
+        <!-- 3-Way Probability Meters -->
+        <div class="meters-list">
+            <!-- Home Win -->
+            <div class="meter-block">
+                <div class="meter-labels">
+                    <span class="label-name"><i class="fa-solid fa-house"></i> {{ selected_home }} Win</span>
+                    <span class="label-val text-blue">{{ prediction.home_win_pct }}%</span>
+                </div>
+                <div class="meter-track">
+                    <div class="meter-fill fill-blue" style="width: {{ prediction.home_win_pct }}%;"></div>
+                </div>
+            </div>
+
+            <!-- Draw -->
+            <div class="meter-block">
+                <div class="meter-labels">
+                    <span class="label-name"><i class="fa-solid fa-scale-balanced"></i> Draw (Tied Game)</span>
+                    <span class="label-val text-amber">{{ prediction.draw_pct }}%</span>
+                </div>
+                <div class="meter-track">
+                    <div class="meter-fill fill-amber" style="width: {{ prediction.draw_pct }}%;"></div>
+                </div>
+            </div>
+
+            <!-- Away Win -->
+            <div class="meter-block">
+                <div class="meter-labels">
+                    <span class="label-name"><i class="fa-solid fa-plane"></i> {{ selected_away }} Win</span>
+                    <span class="label-val text-red">{{ prediction.away_win_pct }}%</span>
+                </div>
+                <div class="meter-track">
+                    <div class="meter-fill fill-red" style="width: {{ prediction.away_win_pct }}%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="disclaimer-note">
+            <i class="fa-solid fa-circle-info"></i>
+            Model probabilities computed using Multiclass Logistic Regression based on rolling 5-match form and venue factors.
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

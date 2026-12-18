@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Home | La Liga Match Prediction System{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Stadium Atmosphere -->
+<section class="hero-banner">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-pill">
+            <span class="live-dot"></span>
+            <span>Multiclass Logistic Regression Engine</span>
+        </div>
+        <h1 class="hero-headline">
+            Precision Football <br>
+            <span class="gradient-text">Match Outcome Forecasting</span>
+        </h1>
+        <p class="hero-desc">
+            Harnessing 5 seasons of historical Spanish La Liga match dynamics, rolling 5-game form,
+            attack/defense ratios, and venue advantage to predict Home Win, Draw, or Away Win.
+        </p>
+
+        <div class="hero-buttons">
+            {% if session.get('user_id') %}
+                <a href="/predict" class="btn btn-emerald btn-glow">
+                    <i class="fa-solid fa-bolt"></i> Launch Match Predictor
+                </a>
+            {% else %}
+                <a href="/login" class="btn btn-emerald btn-glow">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to Predict
+                </a>
+                <a href="/register" class="btn btn-glass">
+                    <i class="fa-solid fa-user-plus"></i> Create Free Account
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Live Quick Stats Counter Banner -->
+<section id="stats-overview" class="stats-ribbon">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-futbol"></i></div>
+        <div class="stat-info">
+            <span class="stat-number">1,900</span>
+            <span class="stat-label">La Liga Matches</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="stat-info">
+            <span class="stat-number">32</span>
+            <span class="stat-label">Spanish Clubs</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div>
+        <div class="stat-info">
+            <span class="stat-number">5</span>
+            <span class="stat-label">Seasons (2020-2025)</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon highlight"><i class="fa-solid fa-house-chimney"></i></div>
+        <div class="stat-info">
+            <span class="stat-number text-accent">44.26%</span>
+            <span class="stat-label">Home Win Advantage</span>
+        </div>
+    </div>
+</section>
+
+<!-- Visual Architecture Section -->
+<section id="features" class="section-container">
+    <div class="section-title-wrap">
+        <span class="section-tag">PREDICTIVE CAPABILITIES</span>
+        <h2 class="section-heading">How the Machine Learning Pipeline Works</h2>
+        <p class="section-sub">Using strictly historical information prior to kickoff to maintain statistical integrity without data leakage.</p>
+    </div>
+
+    <div class="feature-showcase-grid">
+        <!-- Card 1 -->
+        <div class="showcase-card">
+            <div class="card-img-wrap">
+                <img src="{{ url_for('static', filename='img/ball-pitch.jpg') }}" alt="Form Analysis">
+                <div class="card-chip"><i class="fa-solid fa-chart-line"></i> Rolling Form</div>
+            </div>
+            <div class="card-body">
+                <h3>Last 5 Matches Momentum</h3>
+                <p>Tracks points earned, goals scored, and goals conceded over the last 5 fixtures leading into match day.</p>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="showcase-card">
+            <div class="card-img-wrap">
+                <img src="{{ url_for('static', filename='img/hero-stadium.jpg') }}" alt="Stadium Advantage">
+                <div class="card-chip accent"><i class="fa-solid fa-building-columns"></i> Venue Factor</div>
+            </div>
+            <div class="card-body">
+                <h3>Stadium & Home Advantage</h3>
+                <p>Accounts for the home crowd edge and away travel fatigue via isolated home and away win percentages.</p>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="showcase-card">
+            <div class="card-img-wrap">
+                <img src="{{ url_for('static', filename='img/stadium-seats.jpg') }}" alt="Tactical Statistics">
+                <div class="card-chip"><i class="fa-solid fa-bullseye"></i> Tactical Edge</div>
+            </div>
+            <div class="card-body">
+                <h3>Shots & Pitch Control</h3>
+                <p>Incorporates shots on target, corners earned, and fouls committed to model possession dominance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Banner -->
+<section class="cta-banner">
+    <div class="cta-content">
+        <h2>Want to start forecasting match outcomes?</h2>
+        <p>Register an account to forecast matches and maintain your personalized prediction history.</p>
+        {% if session.get('user_id') %}
+            <a href="/predict" class="btn btn-emerald btn-glow">
+                <i class="fa-solid fa-play"></i> Go to Predictor
+            </a>
+        {% else %}
+            <div class="hero-buttons">
+                <a href="/register" class="btn btn-emerald btn-glow">
+                    <i class="fa-solid fa-user-plus"></i> Create Account
+                </a>
+                <a href="/login" class="btn btn-glass">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

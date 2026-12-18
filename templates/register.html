@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Register | La Liga Match Prediction System{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-badge-icon accent">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <h2>Create Your Account</h2>
+            <p>Join to run machine learning predictions and track match history</p>
+        </div>
+
+        {% if error %}
+        <div class="alert-box error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span>{{ error }}</span>
+        </div>
+        {% endif %}
+
+        <form action="/register" method="POST" class="auth-form" id="registerForm">
+            <div class="form-group">
+                <label for="fullname">
+                    <i class="fa-solid fa-id-card"></i> Full Name
+                </label>
+                <div class="input-wrap">
+                    <input type="text" id="fullname" name="fullname" placeholder="e.g. Ronish Shrestha" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="username">
+                    <i class="fa-solid fa-at"></i> Username
+                </label>
+                <div class="input-wrap">
+                    <input type="text" id="username" name="username" placeholder="Choose a unique username" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    <i class="fa-solid fa-envelope"></i> Email Address
+                </label>
+                <div class="input-wrap">
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fa-solid fa-key"></i> Password
+                    </label>
+                    <div class="input-wrap">
+                        <input type="password" id="password" name="password" placeholder="Min. 6 chars" required minlength="6">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">
+                        <i class="fa-solid fa-shield-check"></i> Confirm
+                    </label>
+                    <div class="input-wrap">
+                        <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required minlength="6">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-emerald btn-glow btn-auth-submit">
+                <i class="fa-solid fa-user-check"></i> Register Account
+            </button>
+        </form>
+
+        <div class="auth-footer-note">
+            <p>Already have an account? <a href="/login">Sign in here →</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
